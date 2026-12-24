@@ -157,13 +157,21 @@ uvicorn fraud_detection.api:app --host 127.0.0.1 --port 8000
 Dans un second terminal, démarrer Streamlit :
 
 ```powershell
-streamlit run fraud_detection/streamlit_app.py --server.address=127.0.0.1 --server.port=8501
+streamlit run fraud_detection/streamlit_app.py `
+  --server.address=127.0.0.1 --server.port=8501 `
+  --theme.base=light --theme.primaryColor=#E1A923 `
+  --theme.backgroundColor=#F2F6FB --theme.secondaryBackgroundColor=#E6EDF5 `
+  --theme.textColor=#22314A "--theme.font=sans serif"
 ```
 
 La même commande fonctionne sous Bash :
 
 ```bash
-streamlit run fraud_detection/streamlit_app.py --server.address=127.0.0.1 --server.port=8501
+streamlit run fraud_detection/streamlit_app.py \
+  --server.address=127.0.0.1 --server.port=8501 \
+  --theme.base=light --theme.primaryColor=#E1A923 \
+  --theme.backgroundColor=#F2F6FB --theme.secondaryBackgroundColor=#E6EDF5 \
+  --theme.textColor=#22314A "--theme.font=sans serif"
 ```
 
 - Interface : <http://127.0.0.1:8501>

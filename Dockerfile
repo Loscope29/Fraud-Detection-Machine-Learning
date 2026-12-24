@@ -8,7 +8,6 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 COPY docker/model /opt/fraud-model
-COPY .streamlit .streamlit
 COPY pyproject.toml README.md ./
 COPY fraud_detection ./fraud_detection
 

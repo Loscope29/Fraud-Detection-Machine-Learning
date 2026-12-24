@@ -194,4 +194,5 @@ cython_debug/
 /docker/model/
 /mlflow.db*.bak
 /data/interim/creditcard_clean.csv
-/.hallmark/salt
+/.hallmark/
+/.streamlit/
