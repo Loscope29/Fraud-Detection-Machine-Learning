@@ -1,4 +1,9 @@
 site_name: Fraud Detection
-# 
 site_author: Darryl
-# 
+
+nav:
+  - Accueil: index.md
+  - Rapports:
+      - Décisionnel: rapport_decisionnel.md
+      - Technique: rapport_technique.md
+  - Industrialisation: getting-started.md

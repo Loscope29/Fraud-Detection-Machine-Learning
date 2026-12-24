@@ -3,4 +3,13 @@ pip
 pytest
 python-dotenv
 ruff
+dvc
+mlflow
+imbalanced-learn
+xgboost
+skops
+fastapi
+httpx
+streamlit
+uvicorn
 -e .

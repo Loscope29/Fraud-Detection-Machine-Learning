@@ -1,0 +1,24 @@
+{
+  "scanned": "2026-12-24",
+  "findings": {
+    "framework": "Python project with FastAPI; no Streamlit app, Dockerfile, or Compose file exists.",
+    "fonts": "No existing UI or font stack found.",
+    "palette": "No frontend palette, CSS tokens, logo, or image assets found.",
+    "motion": "No frontend motion system found.",
+    "spacing": "No frontend spacing tokens found.",
+    "api": "Existing API exposes GET /health and POST /predict with strict 29-feature validation.",
+    "model": "MLflow bundle runs:/27907afc13774519addb48492dadb0d0/model is stored under a host-specific Windows file URI; Docker needs a portable model-artifact handoff.",
+    "tools": "Docker Compose and Node are available."
+  },
+  "preserve": [
+    "FastAPI prediction contract and validation",
+    "Selected model, preprocessing, and calibrated decision threshold",
+    "Validation-only performance claims and no use of the held-out test"
+  ],
+  "introduce": [
+    "Streamlit analyst workbench and restrained visual system",
+    "Docker images and Compose services for API and UI",
+    "Portable model loading for containers",
+    "Upload, scoring, results review, and CSV download flow"
+  ]
+}

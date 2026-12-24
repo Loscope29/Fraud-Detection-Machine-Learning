@@ -1,0 +1,28 @@
+[
+ {
+  "scope": "app",
+  "theme": "Coral",
+  "prompt": "Industrialiser le scoring fraude avec une interface Streamlit pour importer, scorer, examiner et telecharger des CSV, en bleu nuit et ambre.",
+  "shape": "Workbench",
+  "axes": "light/Segoe UI/amber",
+  "hero": "Revue des transactions, etat API et import CSV",
+  "nav": "Marque et etat API",
+  "footer": "Aucun; interface mono-tache",
+  "imagery": "Aucune photographie; CSV importe et table de transactions scorees",
+  "entry": "Importer un CSV et lancer le scoring",
+  "fingerprint": "fraud-detection-workbench-2026-12-24",
+  "sections": [
+   "Entete",
+   "Import CSV",
+   "Scoring",
+   "Indicateurs",
+   "Revue des transactions",
+   "Export CSV"
+  ],
+  "signature": "Table scoree avec seuil de decision applique",
+  "photos": [],
+  "waived": [],
+  "date": "2026-12-24",
+  "mode": "build"
+ }
+]

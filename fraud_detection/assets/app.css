@@ -1,0 +1,203 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Coral (deal 3/3, palette adapted to navy and amber)
+ * nav: compact workbench header with API state · signature: scored transaction table
+ * states: empty, loading, error, results · axes: light/grotesk-sans/warm · posture: restrained · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S4 R5 V5 · weakest: S, no brand assets; anchor the screen in real scored rows and the model threshold. */
+:root {
+  --color-paper: oklch(97% 0.008 250);
+  --color-paper-2: oklch(94% 0.012 250);
+  --color-paper-3: oklch(90% 0.018 250);
+  --color-ink: oklch(24% 0.045 255);
+  --color-ink-2: oklch(32% 0.04 255);
+  --color-muted: oklch(48% 0.026 255);
+  --color-rule: oklch(85% 0.018 250);
+  --color-rule-2: oklch(78% 0.024 250);
+  --color-accent: oklch(77% 0.145 78);
+  --color-accent-ink: oklch(24% 0.045 255);
+  --color-accent-2: oklch(62% 0.15 74);
+  --color-focus: oklch(56% 0.145 72);
+  --color-error: oklch(49% 0.17 28);
+  --color-success: oklch(45% 0.09 160);
+  --color-cotton: oklch(98% 0.006 250);
+  --color-desk: oklch(94% 0.012 250);
+  --color-print: oklch(24% 0.045 255);
+  --color-board: oklch(24% 0.045 255);
+  --color-board-type: oklch(97% 0.008 250);
+  --color-paid: oklch(62% 0.15 74);
+  --container: 1320px;
+  --gutter: 40px;
+  --radius-card: 8px;
+  --radius-input: 6px;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+[data-testid="stAppViewContainer"] {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+[data-testid="stHeader"] {
+  background: transparent;
+}
+
+[data-testid="stToolbar"] {
+  visibility: hidden;
+}
+
+.block-container {
+  max-width: var(--container);
+  padding: var(--space-lg) var(--gutter) var(--space-3xl);
+}
+
+.workbench-topbar {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-rule);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-sm);
+}
+
+.workbench-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.api-state {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+h1 {
+  max-width: 24ch;
+  color: var(--color-ink);
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.page-lead {
+  max-width: 62ch;
+  margin-top: var(--space-sm);
+  color: var(--color-muted);
+  font-size: var(--text-md);
+  line-height: 1.5;
+}
+
+[data-testid="stFileUploader"] {
+  margin-top: var(--space-md);
+}
+
+[data-testid="stFileUploaderDropzone"] {
+  min-height: 112px;
+  border: 1px dashed var(--color-rule-2);
+  border-radius: var(--radius-card);
+  background: var(--color-cotton);
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+  border-color: var(--color-ink-2);
+  background: var(--color-paper-2);
+}
+
+[data-testid="stMetric"] {
+  border-top: 1px solid var(--color-rule);
+  padding: var(--space-md) var(--space-sm) var(--space-sm) 0;
+}
+
+[data-testid="stMetricLabel"] {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+[data-testid="stMetricValue"] {
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-testid="stDataFrame"] {
+  border-top: 1px solid var(--color-rule);
+}
+
+[data-testid="stButton"] button,
+[data-testid="stDownloadButton"] button {
+  min-height: 38px;
+  border-radius: var(--radius-input);
+  font-weight: 600;
+  transition: background-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+
+[data-testid="stButton"] button[kind="primary"] {
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-board-type);
+}
+
+[data-testid="stButton"] button:hover,
+[data-testid="stDownloadButton"] button:hover {
+  transform: translateY(-1px);
+}
+
+[data-testid="stButton"] button:active,
+[data-testid="stDownloadButton"] button:active {
+  transform: translateY(1px);
+}
+
+[data-testid="stButton"] button:focus-visible,
+[data-testid="stDownloadButton"] button:focus-visible,
+[data-testid="stFileUploaderDropzone"] button:focus-visible,
+[data-testid="stCheckbox"] input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+[data-testid="stButton"] button:disabled,
+[data-testid="stDownloadButton"] button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+[data-testid="stAlert"] {
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+}
+
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] {
+  color: inherit;
+}
+
+@media (max-width: 60rem) {
+  .block-container {
+    padding-inline: var(--space-md);
+  }
+}
+
+@media (max-width: 40rem) {
+  .block-container {
+    padding-top: var(--space-sm);
+  }
+
+  .workbench-topbar {
+    margin-bottom: var(--space-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-testid="stButton"] button,
+  [data-testid="stDownloadButton"] button {
+    transition: none;
+  }
+}
