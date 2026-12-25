@@ -10,6 +10,68 @@ API FastAPI, une interface Streamlit et Docker Compose.
 > de coûts sont simulées et ne constituent pas des coûts métier observés. Le
 > modèle n’est pas validé pour une mise en production.
 
+## Présentation du projet
+
+La détection de fraude est un problème de classification fortement déséquilibré :
+les fraudes représentent environ **0,17 %** des transactions de ce jeu de
+données. L’objectif du projet est de construire un parcours reproductible, de
+la préparation des données jusqu’au scoring, tout en comparant le compromis
+entre fraudes détectées et fausses alertes.
+
+Le projet compare **16 combinaisons supervisées** (régression logistique, arbre
+de décision, Random Forest et XGBoost avec quatre stratégies de gestion du
+déséquilibre), puis ajoute **Isolation Forest** comme référence non
+supervisée. Les expériences et artefacts sont suivis dans MLflow; DVC versionne
+les données. Le modèle probabiliste sélectionné est ensuite empaqueté pour
+l’inférence via FastAPI et une interface Streamlit, exécutables avec Docker
+Compose.
+
+### Résultats expérimentaux
+
+Le meilleur candidat supervisé est **XGBoost sans rééquilibrage**, sélectionné
+sur validation. Au seuil F1 calibré de `0,252282`, voici ses résultats sur les
+**42 559** transactions de validation (dont 71 fraudes) :
+
+| Métrique | Résultat |
+|---|---:|
+| Average precision | 0,8509 |
+| ROC-AUC | 0,9756 |
+| Précision fraude | 0,9672 |
+| Rappel fraude | 0,8310 |
+| F1 | 0,8939 |
+| Matrice de confusion (TN / FP / FN / TP) | 42 486 / 2 / 12 / 59 |
+
+Une validation temporelle walk-forward sur trois blocs futurs donne une
+average precision moyenne de **0,7489 ± 0,0238** et une ROC-AUC de
+**0,9697 ± 0,0177**. Elle porte sur 219 552 transactions et 305 fraudes, mais
+couvre seulement environ 48 heures d’historique.
+
+Isolation Forest sert de point de comparaison non supervisé : son average
+precision est de **0,1427** sur la même validation, inférieure à celle du
+candidat supervisé. Son score d’anomalie n’est pas une probabilité et n’est
+pas pris en charge par le pipeline d’inférence actuel.
+
+**Interprétation :** le seuil et le candidat supervisé ont été choisis à partir
+de la validation, donc les métriques aléatoires peuvent être optimistes. Le
+modèle courant n’a pas été évalué sur un jeu test indépendant; la validation
+temporelle reste courte. Ces résultats illustrent une démarche et ne prouvent
+pas une performance opérationnelle. Voir les [rapports décisionnel et
+technique](#rapports-et-documentation) pour le protocole, les matrices et les
+limites détaillées.
+
+### Démarche et compétences mises en œuvre
+
+- Préparation et séparation des données, avec prévention des fuites entre
+  entraînement, validation et test.
+- Comparaison de modèles sous fort déséquilibre et analyse des métriques
+  adaptées (average precision, précision, rappel, F1 et matrices de confusion).
+- Suivi des expériences et modèles avec MLflow; versionnement des données avec
+  DVC.
+- Packaging reproductible du modèle, validation du schéma d’entrée et
+  exposition du scoring avec FastAPI.
+- Interface analyste avec Streamlit et exécution conteneurisée avec Docker
+  Compose.
+
 ## Parcours du projet
 
 1. Les pointeurs DVC identifient les versions des données brutes et préparées.
@@ -219,7 +281,15 @@ docker compose down
 Après un nouvel export du modèle, reconstruire l’image avec
 `docker compose up --build` pour intégrer le bundle actualisé.
 
-## Tests et documentation
+## Rapports et documentation
+
+- [Rapport décisionnel](docs/docs/rapport_decisionnel.md) — résultats,
+  validation temporelle, scénarios de coûts et limites d’interprétation.
+- [Rapport technique](docs/docs/rapport_technique.md) — données, protocole,
+  comparaison des modèles, métriques détaillées et traçabilité.
+- [Guide de démarrage et d’industrialisation](docs/docs/getting-started.md).
+
+## Tests
 
 ```bash
 python -m ruff check fraud_detection tests
@@ -246,9 +316,3 @@ PowerShell ou Bash) :
 ```bash
 mkdocs build --strict
 ```
-
-Rapports disponibles :
-
-- [Rapport décisionnel](docs/docs/rapport_decisionnel.md)
-- [Rapport technique](docs/docs/rapport_technique.md)
-- [Guide de démarrage et d’industrialisation](docs/docs/getting-started.md)
