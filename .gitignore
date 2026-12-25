@@ -196,3 +196,5 @@ cython_debug/
 /data/interim/creditcard_clean.csv
 /.hallmark/
 /.streamlit/
+/notebooks/AGENTS.md
+.dvc
